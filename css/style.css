@@ -1,0 +1,433 @@
+/* root */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background: #f0f7ff;
+}
+/* ---------- HALAMAN LOGIN (login.html) ---------- */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+} 
+.login-card {
+    background: transparent;
+    padding: 1rem;
+    border-radius: 24px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 1px 20px #3282B8;
+}
+.input-group {
+    text-align: left;
+    margin: 1rem 0;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #000;
+    outline: none;
+    background: transparent;
+    box-sizing: border-box;
+}
+.btn-login {
+    background: #3282B8;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-login:hover{
+    transform: scale(0.98);
+    background: #BBE1FA;
+}
+.link-btn {
+    background: none;
+    border: none;
+    color: #1e4a76;
+    margin: 1rem 0.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+}
+.link-btn:hover{
+    color: #1f68b1;
+    text-decoration: underline;
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    width: 320px;
+}
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    user-select: none;
+    color: #888;
+    transition: 0.2s;
+}
+.toggle-password:hover {
+    color: #ff914d;
+}
+/* ========== DASHBOARD ========== */
+.dashboard-wrapper {
+    background: #f5f9ff;
+    min-height: 100vh;
+}
+
+.header-top {
+    background: #0a2b4e;  /* biru tua myUT */
+    color: white;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+/* Navigasi horizontal */
+.nav-horizontal {
+    background: #ffffff;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 2rem;
+    border-bottom: 3px solid #1f68b1; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: #0a2b4e;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: #eef3fc;
+    color: #1f68b1;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Dropdown bagian Laporan */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    color: #0a2b4e;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 260px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 1;
+    border-radius: 12px;
+    top: 100%;
+    left: 0;
+}
+
+.dropdown-content a {
+    color: #0a2b4e;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+    border-radius: 8px;
+}
+
+.dropdown-content a:hover {
+    background-color: #ff914d20;
+    color: #ff914d;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Greeting area */
+.greeting-area {
+    padding: 1.5rem 2rem 0.5rem 2rem;
+}
+
+.greeting-area h1 {
+    font-size: 1.8rem;
+    color: #0a2b4e;
+}
+
+.greeting-text {
+    font-size: 1.2rem;
+    color: #ff914d;
+    font-weight: 500;
+}
+
+/* Grid dua kolom untuk card dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    padding: 1.2rem;
+    transition: 0.2s;
+}
+
+.dashboard-card h3 {
+    color: #0a2b4e;
+    border-left: 5px solid #ff914d;
+    padding-left: 12px;
+    margin-bottom: 1rem;
+}
+
+.compact-table {
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.compact-table th, .compact-table td {
+    padding: 8px 6px;
+}
+
+.card-footer {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+.link-more {
+    color: #ff914d;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link-more:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-horizontal {
+        flex-wrap: wrap;
+    }
+}
+
+.btn-back, .btn-logout, .btn-primary {
+    background: #3282B8;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.btn-primary{
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+/* ========== TAMBAH STOK BARU ========== */
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    width: 450px;
+    max-width: 90%;
+    padding: 2rem 1.8rem;
+    transition: all 0.3s ease;
+}
+
+.modal-content h3 {
+    font-size: 1.8rem;
+    color: #0a2b4e;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 2px solid #ff914d;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background-color: #f9f9f9;
+    cursor: text; 
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #ff914d;
+    box-shadow: 0 0 0 3px rgba(255, 145, 77, 0.2);
+    background-color: #fff;
+}
+
+/* Tombol Simpan */
+.btn-modal {
+    background: #3282B8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-modal:hover {
+    background: #BBE1FA;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.btn-modal:active {
+    transform: translateY(1px);
+}
+
+/* Tombol close */
+.modal-content .close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.2s;
+    line-height: 20px;
+}
+
+.modal-content .close:hover {
+    color: #ff914d;
+    transform: scale(1.1);
+}
+
+/* Layout form */
+.modal-content br {
+    display: none;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 550px) {
+    .modal-content {
+        padding: 1.5rem;
+        width: 90%;
+    }
+    .modal-content h3 {
+        font-size: 1.4rem;
+    }
+}
+.book-cover-thumb {
+    width: 50px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.progress-bar {
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 12px;
+    width: 120px;
+    overflow: hidden;
+}
+.progress-fill {
+    background: #2ecc71;
+    height: 100%;
+    width: 0%;
+}
+.status-badge {
+    background: #3498db;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+.tracking-input {
+    padding: 12px;
+    width: 300px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+}
+.tracking-box {
+    text-align: center;
+    margin: 2rem;
+}
+.tracking-result {
+    background: white;
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+}
+@media (max-width: 700px) {
+    .menu-grid { justify-content: center; }
+    .table-wrapper { overflow-x: auto; }
+}
